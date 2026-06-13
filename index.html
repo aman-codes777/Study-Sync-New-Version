@@ -1,151 +1,461 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StudySync - Seamless Learning</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html><html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>StudySync | Seamless Learning</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#c7c4d7",
+                    "surface-tint": "#494bd6",
+                    "surface": "#f8f9ff",
+                    "surface-container-lowest": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "inverse-primary": "#c0c1ff",
+                    "background": "#f8f9ff",
+                    "surface-dim": "#d0dbed",
+                    "outline": "#767586",
+                    "on-surface": "#121c2a",
+                    "error": "#ba1a1a",
+                    "secondary-fixed": "#d8e2ff",
+                    "tertiary-fixed-dim": "#ffb783",
+                    "primary": "#4648d4",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed": "#301400",
+                    "secondary-fixed-dim": "#aec6ff",
+                    "inverse-surface": "#27313f",
+                    "on-error-container": "#93000a",
+                    "surface-bright": "#f8f9ff",
+                    "on-tertiary-container": "#fffbff",
+                    "on-secondary-fixed-variant": "#004396",
+                    "on-secondary-fixed": "#001a42",
+                    "on-background": "#121c2a",
+                    "inverse-on-surface": "#eaf1ff",
+                    "primary-fixed": "#e1e0ff",
+                    "surface-container-high": "#dee9fc",
+                    "secondary-container": "#2470e4",
+                    "on-primary": "#ffffff",
+                    "surface-variant": "#d9e3f6",
+                    "on-primary-container": "#fffbff",
+                    "surface-container-highest": "#d9e3f6",
+                    "tertiary-fixed": "#ffdcc5",
+                    "on-tertiary-fixed-variant": "#703700",
+                    "surface-container": "#e6eeff",
+                    "secondary": "#0057c0",
+                    "on-primary-fixed": "#07006c",
+                    "surface-container-low": "#eff4ff",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "on-error": "#ffffff",
+                    "primary-container": "#6063ee",
+                    "tertiary-container": "#b55d00",
+                    "on-surface-variant": "#464554",
+                    "tertiary": "#904900",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "on-secondary-container": "#fefcff",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "space-sm": "0.5rem",
+                    "space-xs": "0.25rem",
+                    "space-lg": "1.5rem",
+                    "unit": "4px",
+                    "space-xl": "2.5rem",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "space-md": "1rem",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["30px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; width: 100%; min-height: 100dvh; }
+        .hero-text-animate { animation: slideInLeft 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes slideInLeft {
+            0% { transform: translateX(-100px); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+        .roadmap-modal { display: none; }
+        .roadmap-modal.active { display: flex; }
+        .mobile-menu { transform: translateX(100%); transition: transform 0.3s ease-in-out; }
+        .mobile-menu.active { transform: translateX(0); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- Navigation -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant transition-all duration-300">
+<div class="flex justify-between items-center px-margin-mobile md:px-space-xl max-w-container-max mx-auto h-20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="school">school</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">StudySync</span>
+</div>
+<!-- Desktop Nav -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Courses</a>
+<a class="font-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">About</a>
+<a class="font-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Resources</a>
+<button class="bg-primary text-on-primary px-space-md py-2 rounded-full font-label-md hover:bg-primary-container transition-all">
+                    Contact Us
+                </button>
+</nav>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden flex items-center p-2" onclick="toggleMobileMenu()">
+<span class="material-symbols-outlined text-on-surface" id="menu-icon">menu</span>
+</button>
+</div>
+<!-- Mobile Nav Menu -->
+<div class="mobile-menu fixed top-0 right-0 h-screen w-64 bg-surface-container-lowest shadow-2xl z-[60] md:hidden" id="mobile-menu">
+<div class="flex flex-col p-6 space-y-6">
+<button class="self-end" onclick="toggleMobileMenu()">
+<span class="material-symbols-outlined">close</span>
+</button>
+<a class="font-label-md py-2 border-b border-outline-variant" href="#" onclick="toggleMobileMenu()">Courses</a>
+<a class="font-label-md py-2 border-b border-outline-variant" href="#" onclick="toggleMobileMenu()">About</a>
+<a class="font-label-md py-2 border-b border-outline-variant" href="#" onclick="toggleMobileMenu()">Resources</a>
+<button class="bg-primary text-on-primary px-space-md py-3 rounded-xl font-label-md w-full" onclick="toggleMobileMenu()">
+                    Contact Us
+                </button>
+</div>
+</div>
+<div class="fixed inset-0 bg-on-surface/20 backdrop-blur-sm z-50 hidden md:hidden" id="mobile-overlay" onclick="toggleMobileMenu()"></div>
+</header>
+<!-- Hero Section -->
+<section class="pt-32 pb-16 px-margin-mobile overflow-hidden">
+<div class="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-2 gap-space-xl items-center">
+<div class="hero-text-animate opacity-0 order-2 lg:order-1">
+<h1 class="font-display-lg-mobile text-display-lg-mobile lg:font-display-lg lg:text-display-lg text-on-surface mb-space-md leading-tight">
+                    Seamless Learning for <span class="text-primary">Brighter Futures</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-space-lg max-w-md">
+                    Empowering students and educators with cutting-edge tools to transform the educational landscape.
+                </p>
+<div class="flex flex-col sm:flex-row gap-space-md">
+<button class="bg-primary text-on-primary px-space-xl py-4 rounded-xl font-label-md hover:shadow-lg transition-all text-center" onclick="toggleModal('signup-modal')">
+                        Start now
+                    </button>
+<button class="bg-primary-fixed text-on-primary-fixed px-space-xl py-4 rounded-xl font-label-md hover:bg-primary-fixed-dim transition-all text-center flex items-center justify-center gap-2" onclick="toggleModal('roadmap-modal')">
+                        Take a tour
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="relative mb-12 lg:mb-0 order-1 lg:order-2">
+<div class="rounded-3xl lg:rounded-full overflow-hidden aspect-square border-4 md:border-8 border-surface-container shadow-2xl relative z-10">
+<img alt="Academic Excellence" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhsFUHIgQm1J3YfJ8MgoGbFIIj3Ofzdwth7RYdW4M2t2AyJENwfgFMmORlC8B3nS2zdgWx9BOopJHoYaHmF4gKas6ckvdIsyDMGI5fe5zUYWld9D9TIa1ajJ7z7oLm0SYg8KT9X1x4CExKkJd6wIveLssJzssScOL1EI6OrgV3hZbqnUmJJGv9936nhE3kEqziAN-1R7p6o4ooGHwqHTjmB4hQmy3zUB1PZGfYo83qyA0W0FE7OXFK_fJAP7JfRNoAUGGjAuTM_I8m">
+</div>
+<div class="absolute -bottom-6 -right-6 w-32 h-32 bg-secondary-container/20 rounded-full blur-3xl"></div>
+<div class="absolute -top-6 -left-6 w-32 h-32 bg-primary-container/20 rounded-full blur-3xl"></div>
+</div>
+</div>
+</section>
+<!-- Trusted Companies -->
+<section class="py-space-xl bg-surface-container-lowest border-y border-outline-variant/30">
+<div class="max-w-container-max mx-auto px-margin-mobile">
+<p class="text-center font-label-sm text-on-surface-variant uppercase tracking-widest mb-10">Trusted by World-Class Institutions</p>
+<div class="flex flex-wrap justify-center items-center gap-8 md:gap-20 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+<span class="font-bold text-xl md:text-2xl">Google</span>
+<span class="font-bold text-xl md:text-2xl">Microsoft</span>
+<span class="font-bold text-xl md:text-2xl">LinkedIn</span>
+<span class="font-bold text-xl md:text-2xl">VectorEdw</span>
+</div>
+</div>
+</section>
+<!-- Competitive Advantage - Feature Grid -->
+<section class="py-space-xl px-margin-mobile">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">The StudySync Advantage</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">Why thousands of students and institutions choose us to accelerate their learning journey.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<div class="bg-surface-container-lowest p-space-lg rounded-xl border border-outline-variant hover:border-primary hover:shadow-xl transition-all duration-300 group">
+<div class="w-12 h-12 bg-primary-fixed rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="school">school</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Personalized Learning</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Tailored educational paths that adapt to your unique pace and goals.</p>
+</div>
+<div class="bg-surface-container-lowest p-space-lg rounded-xl border border-outline-variant hover:border-primary hover:shadow-xl transition-all duration-300 group">
+<div class="w-12 h-12 bg-tertiary-fixed rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-tertiary" data-icon="payments">payments</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Affordability</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Premium education doesn't have to break the bank. Flexible pricing for all.</p>
+</div>
+<div class="bg-surface-container-lowest p-space-lg rounded-xl border border-outline-variant hover:border-primary hover:shadow-xl transition-all duration-300 group">
+<div class="w-12 h-12 bg-secondary-fixed rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-secondary" data-icon="handshake">handshake</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Industry Partnerships</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Direct connections with top companies for career placement and real-world skills.</p>
+</div>
+<div class="bg-surface-container-lowest p-space-lg rounded-xl border border-outline-variant hover:border-primary hover:shadow-xl transition-all duration-300 group">
+<div class="w-12 h-12 bg-primary-fixed-dim rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="lightbulb">lightbulb</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Innovative Tech</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">AI-driven tools and immersive virtual environments for better retention.</p>
+</div>
+<div class="bg-surface-container-lowest p-space-lg rounded-xl border border-outline-variant hover:border-primary hover:shadow-xl transition-all duration-300 group">
+<div class="w-12 h-12 bg-tertiary-fixed-dim rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-tertiary" data-icon="call">call</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Responsive Support</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">24/7 access to educational mentors and technical assistance teams.</p>
+</div>
+<div class="bg-surface-container-lowest p-space-lg rounded-xl border border-outline-variant hover:border-primary hover:shadow-xl transition-all duration-300 group">
+<div class="w-12 h-12 bg-secondary-fixed-dim rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-secondary" data-icon="analytics">analytics</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Analytics</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Comprehensive progress tracking for students and performance insights for admins.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-space-xl bg-surface-container-low px-margin-mobile">
+<div class="max-w-container-max mx-auto">
+<h2 class="font-headline-lg text-headline-lg text-center mb-16">Trusted by the Community</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<div class="bg-surface-container-lowest p-8 rounded-2xl shadow-sm border border-outline-variant/30 flex flex-col h-full">
+<p class="font-body-md text-body-md italic mb-8 flex-grow text-on-surface-variant">"StudySync has revolutionized how I deliver content to my students. The platform's intuitive design makes learning truly engaging."</p>
+<div class="flex items-center gap-4">
+<img alt="Sarah Johnson" class="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_4zv8VqWanXLOt5GTKY5RuVtrqKxlum2Y6L90_OJz8QUaKDFYi5td3uHiWRpb_HGcH07tYpmGWdl2f2RWiWt8lIV_4Boc9mJ429MuZBUfebafqAF7IM0nOluucmverlvmoF1OLnhkxi288plQENtTR9AvU4QKsuZP8ezI0vFPpBn50yH8pRvhoOerg8su5QAQh2r-9DifYsw5LNi1v-sttHVOQEQbtuOUloNbUJNSxDwrMOaPd0JlcwRjzqnTWlYyZ6XvgcYAL7c9">
+<div>
+<p class="font-label-md text-on-surface">Sarah Johnson</p>
+<p class="text-label-sm text-on-surface-variant">High School Teacher</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-2xl shadow-sm border border-outline-variant/30 flex flex-col h-full">
+<p class="font-body-md text-body-md italic mb-8 flex-grow text-on-surface-variant">"Seeing my child take ownership of their education through the personalized paths on StudySync has been incredible."</p>
+<div class="flex items-center gap-4">
+<img alt="Mark Davis" class="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEUbXGlFiI7DJk9tFAiXeqg4ckx5A4GRNQFRSGHwyeoc5B1-8BBZUakVSwx9OY8gNCUyi2HL_oQWZ9Q2GGjLbFq5-6mZmjyC4pQnVAquhhZj72uAW7btgFro3UywZEfzRLPRWj-dcMeZz2wwsDxfTYakx3BfGyIqCumiaGaVmEyax2BEGmtuxzQM-DfosTbfhGSW0PepsITYqUYW6QQHrlg9qxkgTzXom4gGDddYEGZP-7oc02jOpqL18-tYElIhAJjzGVUVVYxQjI">
+<div>
+<p class="font-label-md text-on-surface">Mark Davis</p>
+<p class="text-label-sm text-on-surface-variant">Parent</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-2xl shadow-sm border border-outline-variant/30 flex flex-col h-full md:col-span-2 lg:col-span-1">
+<p class="font-body-md text-body-md italic mb-8 flex-grow text-on-surface-variant">"From an administrative standpoint, the analytics suite provided by StudySync is unmatched for institutional planning."</p>
+<div class="flex items-center gap-4">
+<img alt="Dr. James Carter" class="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZyqBpPNSyVJL1zcVnOrj1Y9BDp2NDEBRTOX68IJfwF6gtrnSJiWL-dFU5kj9UncxUuL0le_b5l6hZCIXs55uY-mhULhyQPIZ-mLfYTQVU8qbWZ76HrqpXVYEDmhRPIrsHDrfaMPLs8MM2kJl1jePV-K4CQT0IwSphE73WZna2_RxzfAyb66dzJBhYLdjIzf0OSNzIergpMGgun2EgmV_-J7lQQ7vnKfSD1dTlxCnSWJYBIRF_hKE2GgCG5y9omqcLkqAxvg1SCy9N">
+<div>
+<p class="font-label-md text-on-surface">Dr. James Carter</p>
+<p class="text-label-sm text-on-surface-variant">University Admin</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter Section -->
+<section class="py-space-xl px-margin-mobile">
+<div class="max-w-container-max mx-auto relative rounded-3xl overflow-hidden bg-primary p-10 md:p-20">
+<div class="absolute inset-0 z-0 opacity-20">
+<img alt="Fluid Background" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOAsszGJ6Zf4jLjhUZrnPwoVsBnJfRpTip0gOsH4UwDR3PZd7wB3uLVfDXkRxXWXYde8iGrQMeQr1v39nR-CSx2OTGvuIF5pb57AIrNiv5DWeUuVN7Gxjtix8RW4HBYPzzieW6uZkUjt1CBSOx7HWu-lFkt5vTovqDQmYxgrQ0m4lBxGrSBmS_UiFVCQ6qUAaPTR7bi_v_lBgr2QP_hypooYfCJ5e9G3sEURA86ZPQ2q507pbWbPcXnIvl2wG2aQCspHTyxUTfWlo8">
+</div>
+<div class="relative z-10 text-center max-w-xl mx-auto">
+<h2 class="font-headline-lg text-headline-lg text-on-primary mb-6">Get the latest updates</h2>
+<p class="font-body-md text-body-md text-on-primary/80 mb-10">Join our newsletter to stay informed about new courses, features, and educational trends.</p>
+<form class="flex flex-col sm:flex-row gap-4">
+<input class="flex-grow px-6 py-4 rounded-xl border-none focus:ring-2 focus:ring-secondary text-on-surface font-body-md" placeholder="Enter your email" type="email">
+<button class="bg-on-primary text-primary px-10 py-4 rounded-xl font-bold hover:bg-on-primary-container transition-all active:scale-95" type="submit">
+                        Send
+                    </button>
+</form>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-low border-t border-outline-variant">
+<div class="px-margin-mobile md:px-space-xl py-space-xl max-w-container-max mx-auto">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-xl">
+<div class="flex flex-col gap-6">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">StudySync</span>
+<p class="font-body-md text-on-surface-variant">Empowering learners worldwide through digital innovation and academic excellence.</p>
+</div>
+<div>
+<h4 class="font-label-md text-on-surface mb-6">Quick Links</h4>
+<ul class="space-y-4">
+<li><a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Products</a></li>
+<li><a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Company</a></li>
+<li><a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Support</a></li>
+<li><a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Legal</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-on-surface mb-6">Contact</h4>
+<div class="space-y-2">
+<p class="font-body-md text-on-surface-variant">Phone: 9258384261</p>
+<p class="font-body-md text-on-surface-variant">Email: amanthedeveloper7.0@gmail.com</p>
+</div>
+</div>
+<div>
+<h4 class="font-label-md text-on-surface mb-6">Social</h4>
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full bg-outline-variant flex items-center justify-center text-white cursor-pointer hover:bg-primary transition-all">
+<span class="material-symbols-outlined text-sm">share</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-outline-variant flex items-center justify-center text-white cursor-pointer hover:bg-primary transition-all">
+<span class="material-symbols-outlined text-sm">forum</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-16 pt-8 border-t border-outline-variant/30 text-center">
+<p class="text-label-sm text-on-surface-variant">© 2024 StudySync. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<!-- Roadmap Modal -->
+<div class="roadmap-modal fixed inset-0 z-[100] items-center justify-center px-4" id="roadmap-modal">
+<div class="absolute inset-0 bg-on-surface/40 backdrop-blur-sm" onclick="toggleModal('roadmap-modal')"></div>
+<div class="bg-surface w-full max-w-4xl rounded-3xl overflow-hidden relative z-10 shadow-2xl max-h-[90vh] flex flex-col">
+<div class="p-8 border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-primary">Strategic Roadmap</h3>
+<button class="material-symbols-outlined hover:text-error transition-colors" onclick="toggleModal('roadmap-modal')">close</button>
+</div>
+<div class="p-8 overflow-y-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Phase 1 -->
+<div class="bg-surface-container-low p-6 rounded-2xl relative">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold mb-4">1</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-2">Phase 1: Personalized Foundation</h4>
+<ul class="font-body-md text-on-surface-variant list-disc pl-5 space-y-1">
+<li><strong>AI Assessment</strong>: Identifying strengths and gaps.</li>
+<li><strong>Custom Path</strong>: Tailored curriculum generation.</li>
+</ul>
+</div>
+<!-- Phase 2 -->
+<div class="bg-surface-container-low p-6 rounded-2xl relative">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold mb-4">2</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-2">Phase 2: Immersive Learning</h4>
+<ul class="font-body-md text-on-surface-variant list-disc pl-5 space-y-1">
+<li><strong>Interactive Modules</strong>: High-quality content deep-dives.</li>
+<li><strong>Expert Mentorship</strong>: Guidance from industry leaders.</li>
+</ul>
+</div>
+<!-- Phase 3 -->
+<div class="bg-surface-container-low p-6 rounded-2xl relative">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold mb-4">3</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-2">Phase 3: Mastery &amp; Certification</h4>
+<ul class="font-body-md text-on-surface-variant list-disc pl-5 space-y-1">
+<li><strong>Practical Projects</strong>: Real-world application.</li>
+<li><strong>Accredited Certificates</strong>: Career-ready credentials.</li>
+</ul>
+</div>
+<!-- Phase 4 -->
+<div class="bg-surface-container-low p-6 rounded-2xl relative">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold mb-4">4</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-2">Phase 4: Career Launch</h4>
+<ul class="font-body-md text-on-surface-variant list-disc pl-5 space-y-1">
+<li><strong>Portfolio Building</strong>: Showcasing work.</li>
+<li><strong>Job Sync</strong>: Network connections (Google, MS, etc.).</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="p-8 bg-surface-container-low border-t border-outline-variant text-center">
+<button class="bg-primary text-on-primary px-8 py-3 rounded-xl font-label-md" onclick="toggleModal('roadmap-modal')">Close Tour</button>
+</div>
+</div>
+</div>
+<!-- Sign Up Modal -->
+<div class="roadmap-modal fixed inset-0 z-[100] items-center justify-center px-4" id="signup-modal">
+<div class="absolute inset-0 bg-on-surface/40 backdrop-blur-sm" onclick="toggleModal('signup-modal')"></div>
+<div class="bg-surface w-full max-w-md rounded-3xl overflow-hidden relative z-10 shadow-2xl">
+<div class="p-10">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-headline-md text-headline-md text-primary">Join StudySync</h3>
+<button class="material-symbols-outlined" onclick="toggleModal('signup-modal')">close</button>
+</div>
+<div class="space-y-4">
+<button class="w-full py-4 border border-outline-variant rounded-xl flex items-center justify-center gap-4 hover:bg-surface-container-low transition-all">
+<img alt="Google Logo" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoFbnriSm2Y8hPlAKRF14CpvkQrFqJG8dvZrmYSW-b9BbCpU7McGUaPO65Ibpq7xElUd_vDxTLi5Io_bxHScrA-9htCWBYKIZbyx-lOc13oytbNcifDE6uG3hxA4RzDbIfA5IjID4SdFlhTijwcAehdgiARdl5dUIvWu2ilZxHVJtlfjEJiZaGYL7pbzaXbIaB1i_OGv8EW8mSd5QGuuGASlFuonhlcqzgEJerdWQ-th1MGp_AQQ_9DHlQtP1hrPwKOmqq80jv_lwh">
+                        Continue with Google
+                    </button>
+<div class="relative py-4">
+<div class="absolute inset-0 flex items-center"><div class="w-full border-t border-outline-variant"></div></div>
+<div class="relative flex justify-center text-label-sm uppercase"><span class="bg-surface px-4 text-on-surface-variant">Or sign up with email</span></div>
+</div>
+<input class="w-full px-4 py-4 rounded-xl border border-outline-variant focus:ring-primary focus:border-primary" placeholder="Full Name" type="text">
+<input class="w-full px-4 py-4 rounded-xl border border-outline-variant focus:ring-primary focus:border-primary" placeholder="Email Address" type="email">
+<input class="w-full px-4 py-4 rounded-xl border border-outline-variant focus:ring-primary focus:border-primary" placeholder="Create Password" type="password">
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-bold mt-4 hover:bg-primary-container transition-all">Create Account</button>
+<p class="text-center text-label-sm text-on-surface-variant mt-6">By signing up, you agree to our Terms &amp; Privacy Policy.</p>
+</div>
+</div>
+</div>
+</div>
+<script>
+        function toggleModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.toggle('active');
+            if (modal.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        }
 
-<link rel="stylesheet" href="sync.css"></head>
-<body>
-    <header class="top-bar">
-        <div class="container header-content">
-            <a href="/" class="logo">
-                <img src="{{DATA:IMAGE:IMAGE_3}}" alt="StudySync Logo" class="logo-icon">
-                <span>StudySync</span>
-            </a>
-            <nav class="desktop-nav">
-                <a href="#courses">Courses</a>
-                <a href="#about">About</a>
-                <a href="#resources">Resources</a>
-            </nav>
-            <a href="mailto:amanthedeveloper7.0@gmail.com" class="btn btn-primary">Contact Us</a>
-        </div>
-    </header>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const overlay = document.getElementById('mobile-overlay');
+            const icon = document.getElementById('menu-icon');
+            menu.classList.toggle('active');
+            overlay.classList.toggle('hidden');
+            if (menu.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        }
 
-    <main>
-        <section class="hero">
-            <div class="container hero-grid">
-                <div class="hero-text">
-                    <h1 class="fade-in-left">Seamless Learning for <span>Brighter Futures</span></h1>
-                    <p class="fade-in-left">Empowering students and educators with cutting-edge tools to transform the educational landscape.</p>
-                    <div class="btn-group fade-in-left">
-                        <a href="#start" class="btn btn-primary">Start now</a>
-                        <a href="#tour" class="btn btn-outline">Take a tour →</a>
-                    </div>
-                </div>
-                <div class="hero-image fade-in-right">
-                    <img src="{{DATA:IMAGE:IMAGE_3}}" alt="Learning Illustration">
-                </div>
-            </div>
-        </section>
-
-        <section class="trusted">
-            <div class="container">
-                <p class="section-tag">TRUSTED BY WORLD-CLASS INSTITUTIONS</p>
-                <div class="logo-grid">
-                    <span>Google</span>
-                    <span>Microsoft</span>
-                    <span>LinkedIn</span>
-                    <span>VectorEdw</span>
-                </div>
-            </div>
-        </section>
-
-        <section id="tour" class="advantage">
-            <div class="container">
-                <h2 class="section-title">The StudySync Advantage</h2>
-                <p class="section-subtitle">Why thousands of students and institutions choose us to accelerate their learning journey.</p>
-                
-                <div class="features-grid">
-                    <div class="card">
-                        <div class="icon-box">🎓</div>
-                        <h3>Personalized Learning</h3>
-                        <p>Tailored educational paths that adapt to your unique pace and goals.</p>
-                    </div>
-                    <div class="card">
-                        <div class="icon-box">💰</div>
-                        <h3>Affordability</h3>
-                        <p>Premium education doesn't have to break the bank. Flexible pricing for all.</p>
-                    </div>
-                    <div class="card">
-                        <div class="icon-box">🤝</div>
-                        <h3>Industry Partnerships</h3>
-                        <p>Direct connections with top companies for career placement and real-world skills.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="roadmap">
-            <div class="container">
-                <h2 class="section-title">Your Learning Roadmap</h2>
-                <div class="roadmap-grid">
-                    <div class="roadmap-step">
-                        <span class="step-num">01</span>
-                        <h4>Personalized Foundation</h4>
-                        <p>AI Assessment to identify strengths and learning gaps.</p>
-                    </div>
-                    <div class="roadmap-step">
-                        <span class="step-num">02</span>
-                        <h4>Immersive Learning</h4>
-                        <p>Interactive modules and expert mentorship guidance.</p>
-                    </div>
-                    <div class="roadmap-step">
-                        <span class="step-num">03</span>
-                        <h4>Mastery & Certification</h4>
-                        <p>Practical projects and accredited certificates.</p>
-                    </div>
-                    <div class="roadmap-step">
-                        <span class="step-num">04</span>
-                        <h4>Career Launch</h4>
-                        <p>Portfolio building and direct job connections.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="newsletter">
-            <div class="container newsletter-box">
-                <h2>Get the latest updates</h2>
-                <p>Join our newsletter to stay informed about new courses, features, and educational trends.</p>
-                <form class="subscribe-form">
-                    <input type="email" placeholder="Enter your email" required>
-                    <button type="submit" class="btn btn-light">Send</button>
-                </form>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div class="container footer-grid">
-            <div class="footer-brand">
-                <div class="logo">
-                    <span>StudySync</span>
-                </div>
-                <p>Empowering learners worldwide through digital innovation and academic excellence.</p>
-            </div>
-            <div class="footer-links">
-                <h5>Quick Links</h5>
-                <ul>
-                    <li><a href="#">Products</a></li>
-                    <li><a href="#">Company</a></li>
-                    <li><a href="#">Support</a></li>
-                    <li><a href="#">Legal</a></li>
-                </ul>
-            </div>
-            <div class="footer-contact">
-                <h5>Contact</h5>
-                <p>Phone: 9258384261</p>
-                <p>Email: amanthedeveloper7.0@gmail.com</p>
-            </div>
-        </div>
-        <div class="container footer-bottom">
-            <p>© 2024 StudySync. All rights reserved.</p>
-        </div>
-    </footer>
-</body>
-</html>
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md', 'h-16');
+                header.classList.remove('h-20');
+            } else {
+                header.classList.remove('shadow-md', 'h-16');
+                header.classList.add('h-20');
+            }
+        });
+    </script>
+</body></html>
